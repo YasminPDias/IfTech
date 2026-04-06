@@ -1,0 +1,180 @@
+:root {
+    --primary: #8e7dbe;    /* Lavanda */
+    --primary-light: #f4e8f3;
+    --accent: #d881b2;     /* Rosa Seco */
+    --bg: #faf9fc;
+    --white: #ffffff;
+    --text: #454545;
+    --danger: #e57373;
+    --success: #81c784;
+    --warning: #ffd54f;
+}
+
+body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; overflow-x: hidden; }
+
+/* Navegação Lateral (Sitemap) [cite: 94] */
+.sidebar { width: 260px; height: 100vh; background: var(--primary); position: fixed; color: white; padding: 30px 20px; z-index: 100; }
+.sidebar h2 { font-weight: 700; margin-bottom: 40px; text-align: center; }
+.nav-link { color: rgba(255,255,255,0.8); cursor: pointer; padding: 12px; border-radius: 12px; margin-bottom: 8px; transition: 0.3s; display: block; text-decoration: none; }
+.nav-link.active { background: rgba(255,255,255,0.2); color: white; }
+
+/* Main Content */
+.main { margin-left: 260px; padding: 40px; }
+.card-if { background: var(--white); border-radius: 20px; border: none; box-shadow: 0 8px 30px rgba(142, 125, 190, 0.08); padding: 25px; margin-bottom: 25px; }
+
+/* Botões e Inputs (Padrões de Diálogo) [cite: 97] */
+.btn-if { background: var(--accent); color: white; border-radius: 30px; padding: 12px 25px; border: none; font-weight: 600; cursor: pointer; transition: 0.3s; }
+.btn-if:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(216, 129, 178, 0.3); }
+
+/* Badges de Status [cite: 168] */
+.badge-if { padding: 6px 16px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+.status-aberto { background: #fff3e0; color: #ef6c00; }
+.status-andamento { background: #e3f2fd; color: #1565c0; }
+.status-concluido { background: #e8f5e9; color: #2e7d32; }
+
+/* Feedback de Estado (Aguardando Técnico) [cite: 99] */
+.waiting-screen { text-align: center; padding: 40px; display: none; }
+.pulse-loader {
+    width: 60px; height: 60px; background: var(--primary-light); border: 4px solid var(--primary);
+    border-radius: 50%; margin: 0 auto 20px; animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(142, 125, 190, 0.4); }
+    70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(142, 125, 190, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(142, 125, 190, 0); }
+}
+
+/* Feedback de Sucesso (Chamado Finalizado) */
+.success-check {
+    width: 70px; height: 70px; background: var(--success); border-radius: 50%; margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center; animation: scaleIn 0.6s ease-out;
+}
+.success-check::after {
+    content: '✓'; color: white; font-size: 40px; font-weight: bold;
+}
+@keyframes scaleIn {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Chat e Histórico */
+.chat-container { height: 250px; overflow-y: auto; background: #fdfbff; border-radius: 15px; padding: 15px; border: 1px solid #eee; }
+.msg { margin-bottom: 15px; padding: 10px 15px; border-radius: 15px; max-width: 80%; font-size: 0.85rem; }
+.msg-user { background: var(--primary-light); margin-left: auto; color: var(--primary); }
+.msg-tech { background: #f0f0f0; margin-right: auto; }
+
+/* Fila de Chamados */
+.card-chamado {
+    background: white; border-radius: 15px; padding: 18px;
+    border: 2px solid #f0f0f0; transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(142, 125, 190, 0.06);
+}
+.card-chamado:hover {
+    transform: translateY(-4px); border-color: var(--primary);
+    box-shadow: 0 8px 20px rgba(142, 125, 190, 0.15);
+}
+.chamado-assunto { font-weight: 600; margin: 10px 0; color: var(--text); font-size: 0.95rem; }
+
+.btn-prioridade {
+    padding: 16px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
+    border: 2px solid transparent; transition: all 0.3s; cursor: pointer;
+    text-align: left; color: white;
+}
+.btn-prioridade:hover { transform: translateX(6px); }
+
+.btn-prioridade-baixa {
+    background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%);
+    border-color: #2e7d32; box-shadow: 0 4px 12px rgba(129, 199, 132, 0.3);
+}
+.btn-prioridade-baixa:hover {
+    box-shadow: 0 6px 16px rgba(129, 199, 132, 0.5);
+}
+
+.btn-prioridade-media {
+    background: linear-gradient(135deg, #ffd54f 0%, #ffb74d 100%);
+    border-color: #f9a825; box-shadow: 0 4px 12px rgba(255, 213, 79, 0.3); color: #333;
+}
+.btn-prioridade-media:hover {
+    box-shadow: 0 6px 16px rgba(255, 213, 79, 0.5);
+}
+
+.btn-prioridade-alta {
+    background: linear-gradient(135deg, #e57373 0%, #ef5350 100%);
+    border-color: #c62828; box-shadow: 0 4px 12px rgba(229, 115, 115, 0.3);
+}
+.btn-prioridade-alta:hover {
+    box-shadow: 0 6px 16px rgba(229, 115, 115, 0.5);
+}
+
+.btn-prioridade-critica {
+    background: linear-gradient(135deg, #ff8a65 0%, #ff7043 100%);
+    border-color: #d84315; box-shadow: 0 4px 12px rgba(255, 138, 101, 0.3);
+}
+.btn-prioridade-critica:hover {
+    box-shadow: 0 6px 16px rgba(255, 138, 101, 0.5);
+}
+.modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4); display: none; align-items: center;
+    justify-content: center; z-index: 1000; animation: fadeIn 0.2s;
+}
+.modal-overlay[style*="display: flex"] { display: flex !important; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-content-custom {
+    background: white; border-radius: 16px; width: 90%; max-width: 480px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15); animation: popIn 0.3s ease-out;
+}
+@keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-top {
+    padding: 24px; border-bottom: 1px solid #f0f0f0;
+    display: flex; justify-content: space-between; align-items: flex-start;
+}
+.modal-titulo { display: flex; gap: 12px; align-items: flex-start; flex: 1; }
+.modal-titulo h6 { font-size: 1.1rem; }
+
+.modal-alertas {
+    padding: 16px 24px; background: #e3f2fd; margin: 0;
+    border-radius: 0;
+}
+.modal-alertas p { margin: 0 !important; }
+
+.modal-campo {
+    padding: 24px;
+}
+.modal-campo label { margin-bottom: 10px; }
+.modal-campo textarea:focus { outline: none; border-color: var(--primary) !important; }
+
+.modal-botoes {
+    padding: 16px 24px; border-top: 1px solid #f0f0f0;
+    display: flex; gap: 10px; justify-content: flex-end;
+}
+.modal-botoes button {
+    transition: all 0.2s; font-size: 0.95rem;
+}
+.modal-botoes button:first-child:hover {
+    background: #f5f5f5 !important; transform: translateY(-1px);
+}
+.modal-botoes button:last-child:hover {
+    background: #d32f2f !important; transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
+}
+
+/* Estilos de Login */
+#tela-login input.form-control {
+    border-radius: 12px; padding: 12px 16px; font-size: 0.95rem;
+    border: 2px solid #f0f0f0; transition: all 0.3s;
+}
+#tela-login input.form-control:focus {
+    outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(142, 125, 190, 0.1);
+}
+.form-label.fw-600 { font-weight: 600; color: var(--text); margin-bottom: 8px; }
+
+#tela-entrada, #tela-saida {
+    /* Estilos inline no HTML */
+}
