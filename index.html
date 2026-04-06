@@ -92,37 +92,133 @@
                 <table class="table table-hover align-middle">
                     <thead><tr><th>ID</th><th>Assunto</th><th>Prioridade</th><th>Status</th><th>Ação</th></tr></thead>
                     <tbody id="corpo-tabela">
-                        <tr data-status="andamento" data-prioridade="Alta"><td>#00452</td><td>Impressora Fiscal Falhou</td><td><small class="text-danger">Alta</small></td><td><span class="badge-if status-andamento">Em Análise</span></td><td><button class="btn btn-sm btn-light" onclick="navegar('chat')">Ver</button></td></tr>
-                        <tr data-status="aberto" data-prioridade="Media"><td>#00455</td><td>Erro de Login ERP</td><td><small class="text-warning">Média</small></td><td><span class="badge-if status-aberto">Aberto</span></td><td><button class="btn btn-sm btn-light" onclick="navegar('chat')">Ver</button></td></tr>
-                        <tr data-status="concluido" data-prioridade="Baixa"><td>#00440</td><td>Configurar Wi-Fi</td><td><small class="text-success">Baixa</small></td><td><span class="badge-if status-concluido">Resolvido</span></td><td><button class="btn btn-sm btn-light" onclick="navegar('chat')">Ver</button></td></tr>
-                        <tr data-status="andamento" data-prioridade="Media"><td>#00458</td><td>Monitor Piscando</td><td><small class="text-warning">Média</small></td><td><span class="badge-if status-andamento">Em Análise</span></td><td><button class="btn btn-sm btn-light" onclick="navegar('chat')">Ver</button></td></tr>
+                        <tr data-status="andamento" data-prioridade="Alta"><td>#00452</td><td>Impressora Fiscal Falhou</td><td><small class="text-danger">Alta</small></td><td><span class="badge-if status-andamento">Em Análise</span></td><td><button class="btn btn-sm btn-light" onclick="carregarDetalhes('#00452', 'Impressora Fiscal Falhou', 'Alta', 'Em Análise', 'Hardware')">Ver</button></td></tr>
+                        <tr data-status="aberto" data-prioridade="Media"><td>#00455</td><td>Erro de Login ERP</td><td><small class="text-warning">Média</small></td><td><span class="badge-if status-aberto">Aberto</span></td><td><button class="btn btn-sm btn-light" onclick="carregarDetalhes('#00455', 'Erro de Login ERP', 'Média', 'Aberto', 'Software')">Ver</button></td></tr>
+                        <tr data-status="concluido" data-prioridade="Baixa"><td>#00440</td><td>Configurar Wi-Fi</td><td><small class="text-success">Baixa</small></td><td><span class="badge-if status-concluido">Resolvido</span></td><td><button class="btn btn-sm btn-light" onclick="carregarDetalhes('#00440', 'Configurar Wi-Fi', 'Baixa', 'Resolvido', 'Conexão')">Ver</button></td></tr>
+                        <tr data-status="andamento" data-prioridade="Media"><td>#00458</td><td>Monitor Piscando</td><td><small class="text-warning">Média</small></td><td><span class="badge-if status-andamento">Em Análise</span></td><td><button class="btn btn-sm btn-light" onclick="carregarDetalhes('#00458', 'Monitor Piscando', 'Média', 'Em Análise', 'Hardware')">Ver</button></td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
         <section id="tela-novo" style="display:none;">
-            <div class="card-if mx-auto" style="max-width: 600px;">
-                <h3 class="text-center fw-bold mb-4" style="color: var(--primary)">Novo Chamado</h3>
-                <div class="mb-3">
-                    <label class="form-label">Descrição do Problema *</label>
-                    <textarea id="desc-novo" class="form-control rounded-4 border-0 bg-light" rows="4" placeholder="Descreva o problema detalhadamente..."></textarea>
-                    <div id="err-desc" class="text-danger small mt-1" style="display:none">⚠️ Descreva o erro para continuar.</div>
+            <div class="card-if mx-auto" style="max-width: 700px;">
+                <div class="stepper-header mb-5">
+                    <div class="stepper-step" id="step-1-indicator">Categoria</div>
+                    <div class="stepper-line" id="line-1"></div>
+                    <div class="stepper-step" id="step-2-indicator">Detalhes</div>
+                    <div class="stepper-line" id="line-2"></div>
+                    <div class="stepper-step" id="step-3-indicator">Confirmação</div>
                 </div>
-                <div class="mb-3">
-                    <label class="form-label">Prioridade do Chamado *</label>
-                    <select id="prior-novo" class="form-select rounded-4 border-0 bg-light">
-                        <option value="">Selecione uma prioridade...</option>
-                        <option value="Baixa">🟢 Baixa</option>
-                        <option value="Media">🟡 Média</option>
-                        <option value="Alta">🔴 Alta</option>
-                        <option value="Critica">🔶 Crítica</option>
-                    </select>
-                    <div id="err-prior" class="text-danger small mt-1" style="display:none">⚠️ Selecione uma prioridade para continuar.</div>
+
+                <div id="step-1" class="stepper-content">
+                    <h4 style="color: var(--primary); margin-bottom: 25px; font-weight: 700;">Qual é a categoria do seu problema?</h4>
+                    <div class="stepper-options">
+                        <button class="stepper-option" onclick="selecionarCategoria('hardware')" aria-label="Categoria Hardware">🖥️ Hardware</button>
+                        <button class="stepper-option" onclick="selecionarCategoria('software')">💾 Software</button>
+                        <button class="stepper-option" onclick="selecionarCategoria('conexao')">🌐 Conexão/Internet</button>
+                        <button class="stepper-option" onclick="selecionarCategoria('acesso')">🔐 Acesso/Permissões</button>
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: 30px;">
+                        <button class="btn btn-light rounded-pill flex-grow-1" onclick="navegar('dash')" aria-label="Cancelar criação de chamado">Cancelar</button>
+                        <button class="btn-if flex-grow-1" id="btn-proxima-1" style="opacity: 0.5; cursor: not-allowed;" disabled>Próxima</button>
+                    </div>
                 </div>
-                <div class="d-flex gap-3">
-                    <button class="btn btn-light rounded-pill flex-grow-1" onclick="navegar('dash')">Cancelar</button>
-                    <button class="btn-if flex-grow-1" onclick="enviarChamado()">Abrir Ticket</button>
+
+                <div id="step-2" class="stepper-content" style="display: none;">
+                    <h4 style="color: var(--primary); margin-bottom: 20px; font-weight: 700;">Descreva os detalhes do problema</h4>
+                    <div class="mb-3">
+                        <label class="form-label fw-600" for="desc-novo">Descrição *</label>
+                        <div style="position: relative;">
+                            <textarea id="desc-novo" aria-label="Descrição do problema" class="form-control rounded-4 border-0 bg-light" rows="4" placeholder="Descreva o problema detalhadamente... (mín. 20 caracteres)" onblur="validarDescricao()"></textarea>
+                            <button class="btn-anexo" style="position: absolute; right: 12px; bottom: 12px; background: none; border: none; font-size: 20px; cursor: pointer; color: var(--primary);" onclick="document.getElementById('attach-novo').click()" title="Anexar imagem" aria-label="Anexar imagem ao chamado">📎</button>
+                            <input type="file" id="attach-novo" accept="image/*" style="display: none;" aria-hidden="true">
+                        </div>
+                        <div id="err-desc" class="text-danger small mt-2" role="alert" style="display:none;">⚠️ A descrição deve ter no mínimo 20 caracteres.</div>
+                        <small id="char-count" class="text-muted" style="display: block; margin-top: 8px;">0/500 caracteres</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-600" for="prior-novo">Prioridade *</label>
+                        <select id="prior-novo" aria-label="Prioridade do chamado" class="form-select rounded-4 border-0 bg-light" onchange="validarPrioridade()">
+                            <option value="">Selecione uma prioridade...</option>
+                            <option value="Baixa">🟢 Baixa</option>
+                            <option value="Media">🟡 Média</option>
+                            <option value="Alta">🔴 Alta</option>
+                            <option value="Critica">🔶 Crítica</option>
+                        </select>
+                        <div id="err-prior" class="text-danger small mt-2" role="alert" style="display:none;">⚠️ Selecione uma prioridade para continuar.</div>
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: 30px;">
+                        <button class="btn btn-light rounded-pill flex-grow-1" onclick="voltarStep(1)" aria-label="Voltar para seleção de categoria">Voltar</button>
+                        <button class="btn-if flex-grow-1" id="btn-proxima-2" style="opacity: 0.5; cursor: not-allowed;" disabled>Revisar</button>
+                    </div>
+                </div>
+
+                <div id="step-3" class="stepper-content" style="display: none;">
+                    <h4 style="color: var(--primary); margin-bottom: 25px; font-weight: 700;">Confirme os dados do seu chamado</h4>
+                    <div style="background: var(--primary-light); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                        <div style="margin-bottom: 15px;">
+                            <small class="text-muted">Categoria</small>
+                            <p style="margin: 4px 0 0 0; color: var(--primary); font-weight: 600;" id="review-categoria">-</p>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <small class="text-muted">Prioridade</small>
+                            <p style="margin: 4px 0 0 0; color: var(--primary); font-weight: 600;" id="review-prior">-</p>
+                        </div>
+                        <div>
+                            <small class="text-muted">Descrição</small>
+                            <p style="margin: 4px 0 0 0; color: var(--text); font-size: 0.95rem;" id="review-desc">-</p>
+                        </div>
+                    </div>
+                    <div class="alert alert-info" role="status">ℹ️ Após enviar, você receberá um número de protocolo para acompanhar seu chamado.</div>
+                    <div style="display: flex; gap: 12px; margin-top: 30px;">
+                        <button class="btn btn-light rounded-pill flex-grow-1" onclick="voltarStep(2)" aria-label="Voltar para edição de detalhes">Voltar</button>
+                        <button class="btn-if flex-grow-1" onclick="enviarChamado()">✓ Abrir Ticket</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tela-detalhes" style="display:none;">
+            <div class="card-if mx-auto" style="max-width: 800px;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h3 style="color: var(--primary); margin: 0; font-weight: 700;" id="det-titulo">Compatibilidade do Navegador</h3>
+                        <p class="text-muted mb-0" id="det-protocolo">Protocolo: #00452</p>
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="navegar('dash')" aria-label="Voltar ao dashboard">Voltar</button>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
+                    <div style="background: var(--primary-light); padding: 15px; border-radius: 10px;">
+                        <small class="text-muted">Status</small>
+                        <p style="margin: 4px 0 0 0; font-weight: 600;" id="det-status">Em Análise</p>
+                    </div>
+                    <div style="background: var(--primary-light); padding: 15px; border-radius: 10px;">
+                        <small class="text-muted">Prioridade</small>
+                        <p style="margin: 4px 0 0 0; font-weight: 600;" id="det-prior">Alta</p>
+                    </div>
+                    <div style="background: var(--primary-light); padding: 15px; border-radius: 10px;">
+                        <small class="text-muted">Categoria</small>
+                        <p style="margin: 4px 0 0 0; font-weight: 600;" id="det-categoria">Hardware</p>
+                    </div>
+                    <div style="background: var(--primary-light); padding: 15px; border-radius: 10px;">
+                        <small class="text-muted">Criado em</small>
+                        <p style="margin: 4px 0 0 0; font-weight: 600;" id="det-data">10/04/26</p>
+                    </div>
+                </div>
+                <div style="background: #f5f5f5; padding: 20px; border-radius: 12px; margin-bottom: 25px;">
+                    <h6 style="font-weight: 700; margin-bottom: 12px;">Descrição Original</h6>
+                    <p id="det-desc" style="margin: 0; color: var(--text);">-</p>
+                </div>
+                <div>
+                    <h6 style="font-weight: 700; margin-bottom: 15px;">Comentários e Atualizações</h6>
+                    <div id="comentarios-lista" style="background: var(--primary-light); padding: 15px; border-radius: 10px; margin-bottom: 15px; min-height: 100px;">
+                        <p class="text-muted" style="margin: 0;">Ainda não há comentários. O técnico responderá em breve.</p>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="novo-comentario" class="form-control rounded-pill border-0 bg-light" placeholder="Deixe uma mensagem ou question..." aria-label="Campo de novo comentário">
+                        <button class="btn-if" onclick="adicionarComentarioDetalhes()" aria-label="Enviar comentário">Enviar</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -204,8 +300,10 @@
                         <div class="chat-container" id="box-chat">
                             <div class="msg msg-tech">Carlos: Olá Marina! Já estou verificando a sua impressora.</div>
                         </div>
-                        <div class="d-flex mt-3 gap-2">
+                        <div class="d-flex mt-3 gap-2" style="align-items: center;">
                             <input type="text" id="chat-input" class="form-control rounded-pill border-0 bg-light" placeholder="Responder...">
+                            <button class="btn-anexo" style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--primary);" onclick="document.getElementById('attach-chat').click()" title="Anexar imagem">📎</button>
+                            <input type="file" id="attach-chat" accept="image/*" style="display: none;">
                             <button class="btn-if" onclick="enviarMsg()">Enviar</button>
                         </div>
                     </div>
@@ -378,7 +476,7 @@
             }
             
             const navLink = document.getElementById('l-' + pagina);
-            if(navLink && pagina !== 'chat' && pagina !== 'espera' && pagina !== 'perfil') navLink.classList.add('active');
+            if(navLink && pagina !== 'chat' && pagina !== 'espera' && pagina !== 'perfil' && pagina !== 'detalhes') navLink.classList.add('active');
         }
 
         // Filtro de Status e Prioridade
@@ -525,9 +623,161 @@
         navegar = function(pagina) {
             navAnterior(pagina);
             if(pagina === 'aceitar') carregarChamados();
-            if(pagina !== 'chat' && pagina !== 'espera' && pagina !== 'finalizado' && pagina !== 'feedback-aceito') {
+            if(pagina === 'novo') resetarStepper();
+            if(pagina !== 'chat' && pagina !== 'espera' && pagina !== 'finalizado' && pagina !== 'feedback-aceito' && pagina !== 'detalhes') {
                 document.getElementById('l-' + pagina).classList.add('active');
             }
+        }
+
+        let stepperState = {
+            categoria: null,
+            desc: null,
+            prior: null
+        };
+
+        const mapaCategorias = {
+            'hardware': '🖥️ Hardware',
+            'software': '💾 Software',
+            'conexao': '🌐 Conexão/Internet',
+            'acesso': '🔐 Acesso/Permissões'
+        };
+
+        function resetarStepper() {
+            stepperState = { categoria: null, desc: null, prior: null };
+            mostrarStep(1);
+            document.getElementById('desc-novo').value = '';
+            document.getElementById('prior-novo').value = '';
+            document.getElementById('err-desc').style.display = 'none';
+            document.getElementById('err-prior').style.display = 'none';
+            document.getElementById('char-count').textContent = '0/500 caracteres';
+        }
+
+        function selecionarCategoria(cat) {
+            stepperState.categoria = cat;
+            document.querySelectorAll('.stepper-option').forEach(btn => btn.classList.remove('selected'));
+            event.target.closest('.stepper-option').classList.add('selected');
+            document.getElementById('btn-proxima-1').style.opacity = '1';
+            document.getElementById('btn-proxima-1').style.cursor = 'pointer';
+            document.getElementById('btn-proxima-1').disabled = false;
+            document.getElementById('btn-proxima-1').onclick = () => mostrarStep(2);
+        }
+
+        function validarDescricao() {
+            const desc = document.getElementById('desc-novo').value.trim();
+            if(desc.length < 20) {
+                document.getElementById('err-desc').style.display = 'block';
+                document.getElementById('btn-proxima-2').style.opacity = '0.5';
+                document.getElementById('btn-proxima-2').disabled = true;
+                return false;
+            } else {
+                document.getElementById('err-desc').style.display = 'none';
+                stepperState.desc = desc;
+                document.getElementById('btn-proxima-2').style.opacity = '1';
+                document.getElementById('btn-proxima-2').disabled = false;
+                return true;
+            }
+        }
+
+        function atualizarContagem() {
+            const desc = document.getElementById('desc-novo').value;
+            document.getElementById('char-count').textContent = desc.length + '/500 caracteres';
+            if(desc.length >= 20) {
+                validarDescricao();
+            }
+        }
+
+        function validarPrioridade() {
+            const prior = document.getElementById('prior-novo').value;
+            if(prior) {
+                document.getElementById('err-prior').style.display = 'none';
+                stepperState.prior = prior;
+                document.getElementById('btn-proxima-2').style.opacity = '1';
+                document.getElementById('btn-proxima-2').disabled = false;
+            }
+        }
+
+        function mostrarStep(num) {
+            document.getElementById('step-1').style.display = 'none';
+            document.getElementById('step-2').style.display = 'none';
+            document.getElementById('step-3').style.display = 'none';
+
+            document.getElementById('step-' + num).style.display = 'block';
+
+            ['step-1-indicator', 'step-2-indicator', 'step-3-indicator'].forEach(el => document.getElementById(el).classList.remove('active'));
+            ['line-1', 'line-2'].forEach(el => document.getElementById(el).classList.remove('active'));
+
+            for(let i = 1; i < num; i++) {
+                document.getElementById('step-' + i + '-indicator').classList.add('active');
+                if(i > 1) document.getElementById('line-' + (i-1)).classList.add('active');
+            }
+            if(num > 1) document.getElementById('line-' + (num-1)).classList.add('active');
+
+            if(num === 3) {
+                document.getElementById('review-categoria').textContent = mapaCategorias[stepperState.categoria];
+                document.getElementById('review-prior').textContent = stepperState.prior;
+                document.getElementById('review-desc').textContent = stepperState.desc;
+            }
+        }
+
+        function voltarStep(num) {
+            mostrarStep(num);
+            if(num === 1) {
+                stepperState.categoria = null;
+                document.querySelectorAll('.stepper-option').forEach(btn => btn.classList.remove('selected'));
+            } else if(num === 2) {
+                stepperState.desc = null;
+                stepperState.prior = null;
+                document.getElementById('desc-novo').value = '';
+                document.getElementById('prior-novo').value = '';
+            }
+        }
+
+        function enviarChamado() {
+            if(!stepperState.categoria || !stepperState.desc || !stepperState.prior) {
+                alert('Preencha todos os campos!');
+                return;
+            }
+
+            const protocolo = '#00' + (Math.floor(Math.random() * 9000) + 1000);
+            
+            resetarStepper();
+            navegar('espera');
+            setTimeout(() => {
+                navegar('chat');
+                document.getElementById('box-chat').innerHTML = `<div class="msg msg-tech">Sistema: Seu chamado ${protocolo} foi criado!</div>`;
+                document.getElementById('box-chat').innerHTML += `<div class="msg msg-user">Marina: ${stepperState.desc}</div>`;
+            }, 2000);
+        }
+
+        function adicionarComentarioDetalhes() {
+            const input = document.getElementById('novo-comentario');
+            const comentario = input.value.trim();
+            if(!comentario) return;
+
+            const lista = document.getElementById('comentarios-lista');
+            if(lista.innerHTML.includes('Ainda não há comentários')) {
+                lista.innerHTML = '';
+            }
+
+            const div = document.createElement('div');
+            div.style.marginBottom = '12px';
+            div.style.padding = '12px';
+            div.style.background = 'white';
+            div.style.borderRadius = '8px';
+            div.innerHTML = `<strong>Você:</strong> ${comentario} <br><small style="color: #999; font-size: 0.75rem;">Agora</small>`;
+            lista.appendChild(div);
+            input.value = '';
+        }
+
+        function carregarDetalhes(protocolo, titulo, prioridade, status, categoria) {
+            document.getElementById('det-titulo').textContent = titulo;
+            document.getElementById('det-protocolo').textContent = 'Protocolo: ' + protocolo;
+            document.getElementById('det-prior').textContent = prioridade;
+            document.getElementById('det-status').textContent = status;
+            document.getElementById('det-categoria').textContent = categoria;
+            document.getElementById('det-data').textContent = '10/04/26';
+            document.getElementById('det-desc').textContent = 'Descrição do chamado: O usuário relata que o sistema não está funcionando corretamente e precisa de suporte técnico urgente.';
+            navegar('detalhes');
         }
     </script>
 </body>

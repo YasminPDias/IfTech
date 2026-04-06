@@ -26,6 +26,9 @@ body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var
 .btn-if { background: var(--accent); color: white; border-radius: 30px; padding: 12px 25px; border: none; font-weight: 600; cursor: pointer; transition: 0.3s; }
 .btn-if:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(216, 129, 178, 0.3); }
 
+.btn-anexo { transition: 0.2s; }
+.btn-anexo:hover { transform: scale(1.2); filter: drop-shadow(0 2px 4px rgba(142, 125, 190, 0.3)); }
+
 /* Badges de Status [cite: 168] */
 .badge-if { padding: 6px 16px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
 .status-aberto { background: #fff3e0; color: #ef6c00; }
@@ -177,4 +180,65 @@ body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var
 
 #tela-entrada, #tela-saida {
     /* Estilos inline no HTML */
+}
+
+.stepper-header {
+    display: flex; align-items: center; gap: 15px; margin-bottom: 30px; position: relative;
+}
+
+.stepper-step {
+    flex: 1; padding: 12px; background: #f0f0f0; border-radius: 50%; text-align: center; font-weight: 600;
+    color: #999; font-size: 0.9rem; transition: 0.3s; width: 80px; height: 80px; display: flex;
+    align-items: center; justify-content: center;
+}
+
+.stepper-step.active {
+    background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(142, 125, 190, 0.3);
+}
+
+.stepper-line {
+    flex: 1; height: 3px; background: #e0e0e0; transition: 0.3s;
+}
+
+.stepper-line.active {
+    background: var(--primary);
+}
+
+.stepper-content { animation: fadeIn 0.3s ease-in; }
+
+.stepper-options {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;
+}
+
+.stepper-option {
+    padding: 20px; border: 2px solid #e0e0e0; border-radius: 12px; background: white; font-weight: 600;
+    color: var(--text); cursor: pointer; transition: 0.3s; font-size: 1rem; display: flex; flex-direction: column;
+    align-items: center; gap: 8px;
+}
+
+.stepper-option:hover {
+    border-color: var(--primary); background: var(--primary-light);
+}
+
+.stepper-option.selected {
+    border-color: var(--primary); background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(142, 125, 190, 0.3);
+}
+
+.skeleton-loading {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-pulse 1.5s infinite;
+}
+
+@keyframes skeleton-pulse {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.skeleton-line {
+    height: 12px; border-radius: 6px; margin-bottom: 10px;
+}
+
+.skeleton-title {
+    height: 24px; border-radius: 6px; margin-bottom: 15px; width: 60%;
 }
