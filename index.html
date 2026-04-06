@@ -121,7 +121,7 @@
                     </div>
                     <div style="display: flex; gap: 12px; margin-top: 30px;">
                         <button class="btn btn-light rounded-pill flex-grow-1" onclick="navegar('dash')" aria-label="Cancelar criação de chamado">Cancelar</button>
-                        <button class="btn-if flex-grow-1" id="btn-proxima-1" style="opacity: 0.5; cursor: not-allowed;" disabled>Próxima</button>
+                        <button class="btn-if flex-grow-1" id="btn-proxima-1" onclick="if(this.dataset.disabled !== 'true') mostrarStep(2);" style="opacity: 0.5; cursor: not-allowed;" data-disabled="true">Próxima</button>
                     </div>
                 </div>
 
@@ -130,12 +130,12 @@
                     <div class="mb-3">
                         <label class="form-label fw-600" for="desc-novo">Descrição *</label>
                         <div style="position: relative;">
-                            <textarea id="desc-novo" aria-label="Descrição do problema" class="form-control rounded-4 border-0 bg-light" rows="4" placeholder="Descreva o problema detalhadamente... (mín. 20 caracteres)" onblur="validarDescricao()"></textarea>
+                            <textarea id="desc-novo" aria-label="Descrição do problema" class="form-control rounded-4 border-0 bg-light" rows="4" placeholder="Descreva o problema detalhadamente..." onblur="validarDescricao()" oninput="atualizarContagem()"></textarea>
                             <button class="btn-anexo" style="position: absolute; right: 12px; bottom: 12px; background: none; border: none; font-size: 20px; cursor: pointer; color: var(--primary);" onclick="document.getElementById('attach-novo').click()" title="Anexar imagem" aria-label="Anexar imagem ao chamado">📎</button>
                             <input type="file" id="attach-novo" accept="image/*" style="display: none;" aria-hidden="true">
                         </div>
-                        <div id="err-desc" class="text-danger small mt-2" role="alert" style="display:none;">⚠️ A descrição deve ter no mínimo 20 caracteres.</div>
-                        <small id="char-count" class="text-muted" style="display: block; margin-top: 8px;">0/500 caracteres</small>
+                        <div id="err-desc" class="text-danger small mt-2" role="alert" style="display:none;">⚠️ Digite sua descrição para continuar.</div>
+                        <small id="char-count" class="text-muted" style="display: block; margin-top: 8px;">0/1000 caracteres</small>
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-600" for="prior-novo">Prioridade *</label>
@@ -150,7 +150,7 @@
                     </div>
                     <div style="display: flex; gap: 12px; margin-top: 30px;">
                         <button class="btn btn-light rounded-pill flex-grow-1" onclick="voltarStep(1)" aria-label="Voltar para seleção de categoria">Voltar</button>
-                        <button class="btn-if flex-grow-1" id="btn-proxima-2" style="opacity: 0.5; cursor: not-allowed;" disabled>Revisar</button>
+                        <button class="btn-if flex-grow-1" id="btn-proxima-2" onclick="if(this.dataset.disabled !== 'true') mostrarStep(3);" style="opacity: 0.5; cursor: not-allowed;" data-disabled="true">Revisar</button>
                     </div>
                 </div>
 
@@ -658,30 +658,31 @@
             event.target.closest('.stepper-option').classList.add('selected');
             document.getElementById('btn-proxima-1').style.opacity = '1';
             document.getElementById('btn-proxima-1').style.cursor = 'pointer';
-            document.getElementById('btn-proxima-1').disabled = false;
-            document.getElementById('btn-proxima-1').onclick = () => mostrarStep(2);
+            document.getElementById('btn-proxima-1').dataset.disabled = 'false';
         }
 
         function validarDescricao() {
             const desc = document.getElementById('desc-novo').value.trim();
-            if(desc.length < 20) {
+            if(!desc) {
                 document.getElementById('err-desc').style.display = 'block';
                 document.getElementById('btn-proxima-2').style.opacity = '0.5';
-                document.getElementById('btn-proxima-2').disabled = true;
+                document.getElementById('btn-proxima-2').dataset.disabled = 'true';
                 return false;
             } else {
                 document.getElementById('err-desc').style.display = 'none';
                 stepperState.desc = desc;
-                document.getElementById('btn-proxima-2').style.opacity = '1';
-                document.getElementById('btn-proxima-2').disabled = false;
+                if(document.getElementById('prior-novo').value) {
+                    document.getElementById('btn-proxima-2').style.opacity = '1';
+                    document.getElementById('btn-proxima-2').dataset.disabled = 'false';
+                }
                 return true;
             }
         }
 
         function atualizarContagem() {
             const desc = document.getElementById('desc-novo').value;
-            document.getElementById('char-count').textContent = desc.length + '/500 caracteres';
-            if(desc.length >= 20) {
+            document.getElementById('char-count').textContent = desc.length + '/1000 caracteres';
+            if(desc) {
                 validarDescricao();
             }
         }
@@ -691,8 +692,13 @@
             if(prior) {
                 document.getElementById('err-prior').style.display = 'none';
                 stepperState.prior = prior;
-                document.getElementById('btn-proxima-2').style.opacity = '1';
-                document.getElementById('btn-proxima-2').disabled = false;
+                if(document.getElementById('desc-novo').value.trim()) {
+                    document.getElementById('btn-proxima-2').style.opacity = '1';
+                    document.getElementById('btn-proxima-2').dataset.disabled = 'false';
+                }
+            } else {
+                document.getElementById('btn-proxima-2').style.opacity = '0.5';
+                document.getElementById('btn-proxima-2').dataset.disabled = 'true';
             }
         }
 
