@@ -649,7 +649,14 @@
             document.getElementById('prior-novo').value = '';
             document.getElementById('err-desc').style.display = 'none';
             document.getElementById('err-prior').style.display = 'none';
-            document.getElementById('char-count').textContent = '0/500 caracteres';
+            document.getElementById('char-count').textContent = '0/1000 caracteres';
+            document.getElementById('btn-proxima-1').style.opacity = '0.5';
+            document.getElementById('btn-proxima-1').style.cursor = 'not-allowed';
+            document.getElementById('btn-proxima-1').dataset.disabled = 'true';
+            document.getElementById('btn-proxima-2').style.opacity = '0.5';
+            document.getElementById('btn-proxima-2').style.cursor = 'not-allowed';
+            document.getElementById('btn-proxima-2').dataset.disabled = 'true';
+            document.querySelectorAll('.stepper-option').forEach(btn => btn.classList.remove('selected'));
         }
 
         function selecionarCategoria(cat) {
