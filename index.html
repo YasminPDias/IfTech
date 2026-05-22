@@ -8,39 +8,42 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <div id="tela-login" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);">
-        <div class="card-if mx-auto" style="max-width: 550px; padding: 50px 70px;">
-            <div style="text-align: center; margin-bottom: 40px;">
-                <h1 style="color: var(--primary); margin-bottom: 12px; font-size: 2.5rem;">IF Ticket</h1>
-                <p class="text-muted" style="font-size: 1.1rem;">Sistema de Suporte Integrado</p>
+    <div id="app-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+    <div id="tela-login" class="auth-shell">
+        <div class="card-if mx-auto auth-card">
+            <div class="auth-header">
+                <h1 class="auth-title">IF Ticket</h1>
+                <p class="text-muted auth-subtitle">Sistema de Suporte Integrado</p>
             </div>
-            <div class="mb-4">
-                <label class="form-label fw-600" style="font-size: 1rem;">Email *</label>
-                <input type="email" id="login-email" class="form-control rounded-3 border-0 bg-light" placeholder="seu.email@iftech.com" onkeypress="if(event.key==='Enter') document.getElementById('login-senha').focus()" style="padding: 14px 18px; font-size: 1rem;">
-            </div>
-            <div class="mb-4">
-                <label class="form-label fw-600" style="font-size: 1rem;">Senha *</label>
-                <input type="password" id="login-senha" class="form-control rounded-3 border-0 bg-light" placeholder="Digite sua senha" onkeypress="if(event.key==='Enter') fazerLogin()" style="padding: 14px 18px; font-size: 1rem;">
-            </div>
-            <div id="err-login" class="text-danger small mb-4" style="display:none; font-size: 0.95rem;">⚠️ Email ou senha incorretos.</div>
-            <button class="btn-if w-100 py-3 rounded-3 fw-600" onclick="fazerLogin()" style="font-size: 1.1rem;">Entrar</button>
-            <small class="text-muted d-block text-center mt-4" style="font-size: 0.95rem;">Demo: use email@demo.com / 123456</small>
+            <form id="form-login" novalidate>
+                <div class="mb-4">
+                    <label class="form-label fw-600 form-label-lg" for="login-email">Email *</label>
+                    <input type="email" id="login-email" class="form-control rounded-3 border-0 bg-light form-input-lg" placeholder="seu.email@iftech.com">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-600 form-label-lg" for="login-senha">Senha *</label>
+                    <input type="password" id="login-senha" class="form-control rounded-3 border-0 bg-light form-input-lg" placeholder="Digite sua senha">
+                </div>
+                <div id="err-login" class="text-danger small mb-4 error-message">⚠️ Email ou senha incorretos.</div>
+                <button type="submit" class="btn-if w-100 py-3 rounded-3 fw-600" style="font-size: 1.1rem;">Entrar</button>
+                <small class="text-muted d-block text-center mt-4 helper-text">Demo: use email@demo.com / 123456</small>
+            </form>
         </div>
     </div>
-    <div id="container-principal" style="display:none;">
+    <div id="container-principal" class="principal-shell">
     <div class="sidebar">
-        <div style="display: flex; flex-direction: column; height: 100vh; padding-bottom: 40px;">
+        <div class="sidebar-shell">
             <div>
                 <h2>IF Ticket</h2>
-                <nav>
-                    <div class="nav-link active" id="l-dash" onclick="navegar('dash')">🏠 Dashboard</div>
-                    <div class="nav-link" id="l-aceitar" onclick="navegar('aceitar')">📞 Fila de Chamados</div>
-                    <div class="nav-link" id="l-novo" onclick="navegar('novo')">➕ Novo Chamado</div>
+                <nav class="sidebar-links">
+                    <button type="button" class="sidebar-link active nav-button" id="l-dash" data-nav="dash">🏠 Dashboard</button>
+                    <button type="button" class="sidebar-link nav-button" id="l-aceitar" data-nav="aceitar">📞 Fila de Chamados</button>
+                    <button type="button" class="sidebar-link nav-button" id="l-novo" data-nav="novo">➕ Novo Chamado</button>
                 </nav>
             </div>
-            <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
-                <button class="btn btn-light w-100 rounded-3 mb-2" onclick="navegar('perfil')" style="font-weight: 600;">👤 Meu Perfil</button>
-                <button class="btn btn-light w-100 rounded-3" onclick="fazerLogout()" style="font-weight: 600;">🚪 Logout</button>
+            <div class="sidebar-footer">
+                <button type="button" class="btn btn-light w-100 rounded-3 mb-2 sidebar-action" data-nav="perfil">👤 Meu Perfil</button>
+                <button type="button" class="btn btn-light w-100 rounded-3 sidebar-action" data-action="logout">🚪 Logout</button>
             </div>
         </div>
     </div>
@@ -49,7 +52,7 @@
         <section id="tela-dash">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h1>Painel da IFTech</h1>
-                <button class="btn-if" onclick="navegar('novo')">Criar Chamado</button>
+                <button type="button" class="btn-if" data-nav="novo">Criar Chamado</button>
             </div>
 
             <div class="row mb-4">
@@ -73,36 +76,31 @@
             <div class="card-if">
                 <div class="d-flex justify-content-between mb-3 gap-3">
                     <h5 class="fw-bold">Fila de Atendimento</h5>
-                    <div class="d-flex gap-2" style="width: 500px;">
-                        <select class="form-select rounded-pill" onchange="filtrarTabela()">
+                    <div class="d-flex gap-2 filters-row">
+                        <select id="filter-status" class="form-select rounded-pill">
                             <option value="todos">Todos os Status</option>
                             <option value="aberto">Abertos</option>
                             <option value="andamento">Em Andamento</option>
                             <option value="concluido">Concluídos</option>
                         </select>
-                        <select class="form-select rounded-pill" onchange="filtrarTabela()">
+                        <select id="filter-priority" class="form-select rounded-pill">
                             <option value="todos">Todas as Prioridades</option>
-                            <option value="Baixa">Baixa</option>
-                            <option value="Media">Média</option>
-                            <option value="Alta">Alta</option>
-                            <option value="Critica">Crítica</option>
+                            <option value="baixa">Baixa</option>
+                            <option value="media">Média</option>
+                            <option value="alta">Alta</option>
+                            <option value="critica">Crítica</option>
                         </select>
                     </div>
                 </div>
                 <table class="table table-hover align-middle">
                     <thead><tr><th>ID</th><th>Assunto</th><th>Prioridade</th><th>Status</th><th>Ação</th></tr></thead>
-                    <tbody id="corpo-tabela">
-                        <tr data-status="andamento" data-prioridade="Alta"><td>#00452</td><td>Impressora Fiscal Falhou</td><td><small class="text-danger">Alta</small></td><td><span class="badge-if status-andamento">Em Análise</span></td><td><button class="btn btn-sm btn-light" onclick="carregarDetalhes('#00452', 'Impressora Fiscal Falhou', 'Alta', 'Em Análise', 'Hardware')">Ver</button></td></tr>
-                        <tr data-status="aberto" data-prioridade="Media"><td>#00455</td><td>Erro de Login ERP</td><td><small class="text-warning">Média</small></td><td><span class="badge-if status-aberto">Aberto</span></td><td><button class="btn btn-sm btn-light" onclick="carregarDetalhes('#00455', 'Erro de Login ERP', 'Média', 'Aberto', 'Software')">Ver</button></td></tr>
-                        <tr data-status="concluido" data-prioridade="Baixa"><td>#00440</td><td>Configurar Wi-Fi</td><td><small class="text-success">Baixa</small></td><td><span class="badge-if status-concluido">Resolvido</span></td><td><button class="btn btn-sm btn-light" onclick="carregarDetalhes('#00440', 'Configurar Wi-Fi', 'Baixa', 'Resolvido', 'Conexão')">Ver</button></td></tr>
-                        <tr data-status="andamento" data-prioridade="Media"><td>#00458</td><td>Monitor Piscando</td><td><small class="text-warning">Média</small></td><td><span class="badge-if status-andamento">Em Análise</span></td><td><button class="btn btn-sm btn-light" onclick="carregarDetalhes('#00458', 'Monitor Piscando', 'Média', 'Em Análise', 'Hardware')">Ver</button></td></tr>
-                    </tbody>
+                    <tbody id="corpo-tabela"></tbody>
                 </table>
             </div>
         </section>
 
         <section id="tela-novo" style="display:none;">
-            <div class="card-if mx-auto" style="max-width: 700px;">
+            <div class="card-if mx-auto stepper-shell">
                 <div class="stepper-header mb-5">
                     <div class="stepper-step" id="step-1-indicator">Categoria</div>
                     <div class="stepper-line" id="line-1"></div>
@@ -112,112 +110,112 @@
                 </div>
 
                 <div id="step-1" class="stepper-content">
-                    <h4 style="color: var(--primary); margin-bottom: 25px; font-weight: 700;">Qual é a categoria do seu problema?</h4>
+                    <h4 class="stepper-heading">Qual é a categoria do seu problema?</h4>
                     <div class="stepper-options">
-                        <button class="stepper-option" onclick="selecionarCategoria('hardware')" aria-label="Categoria Hardware">🖥️ Hardware</button>
-                        <button class="stepper-option" onclick="selecionarCategoria('software')">💾 Software</button>
-                        <button class="stepper-option" onclick="selecionarCategoria('conexao')">🌐 Conexão/Internet</button>
-                        <button class="stepper-option" onclick="selecionarCategoria('acesso')">🔐 Acesso/Permissões</button>
+                        <button type="button" class="stepper-option" data-category="hardware" aria-label="Categoria Hardware">🖥️ Hardware</button>
+                        <button type="button" class="stepper-option" data-category="software">💾 Software</button>
+                        <button type="button" class="stepper-option" data-category="conexao">🌐 Conexão/Internet</button>
+                        <button type="button" class="stepper-option" data-category="acesso">🔐 Acesso/Permissões</button>
                     </div>
-                    <div style="display: flex; gap: 12px; margin-top: 30px;">
-                        <button class="btn btn-light rounded-pill flex-grow-1" onclick="navegar('dash')" aria-label="Cancelar criação de chamado">Cancelar</button>
-                        <button class="btn-if flex-grow-1" id="btn-proxima-1" onclick="if(this.dataset.disabled !== 'true') mostrarStep(2);" style="opacity: 0.5; cursor: not-allowed;" data-disabled="true">Próxima</button>
+                    <div class="stepper-panel">
+                        <button type="button" class="btn btn-light rounded-pill flex-grow-1" data-nav="dash" aria-label="Cancelar criação de chamado">Cancelar</button>
+                        <button type="button" class="btn-if flex-grow-1" id="btn-proxima-1" data-action="next-step-1" style="opacity: 0.5; cursor: not-allowed;" data-disabled="true">Próxima</button>
                     </div>
                 </div>
 
                 <div id="step-2" class="stepper-content" style="display: none;">
-                    <h4 style="color: var(--primary); margin-bottom: 20px; font-weight: 700;">Descreva os detalhes do problema</h4>
+                    <h4 class="stepper-heading" style="margin-bottom: 20px;">Descreva os detalhes do problema</h4>
                     <div class="mb-3">
                         <label class="form-label fw-600" for="desc-novo">Descrição *</label>
-                        <div style="position: relative;">
-                            <textarea id="desc-novo" aria-label="Descrição do problema" class="form-control rounded-4 border-0 bg-light" rows="4" placeholder="Descreva o problema detalhadamente..." onblur="validarDescricao()" oninput="atualizarContagem()"></textarea>
-                            <button class="btn-anexo" style="position: absolute; right: 12px; bottom: 12px; background: none; border: none; font-size: 20px; cursor: pointer; color: var(--primary);" onclick="document.getElementById('attach-novo').click()" title="Anexar imagem" aria-label="Anexar imagem ao chamado">📎</button>
-                            <input type="file" id="attach-novo" accept="image/*" style="display: none;" aria-hidden="true">
+                        <div class="stepper-field-wrap">
+                            <textarea id="desc-novo" aria-label="Descrição do problema" class="form-control rounded-4 border-0 bg-light" rows="4" placeholder="Descreva o problema detalhadamente..."></textarea>
+                            <button type="button" class="attachment-button" data-action="attach-new" title="Anexar imagem" aria-label="Anexar imagem ao chamado">📎</button>
+                            <input type="file" id="attach-novo" accept="image/*" class="hidden-input" aria-hidden="true">
                         </div>
-                        <div id="err-desc" class="text-danger small mt-2" role="alert" style="display:none;">⚠️ Digite sua descrição para continuar.</div>
-                        <small id="char-count" class="text-muted" style="display: block; margin-top: 8px;">0/1000 caracteres</small>
+                        <div id="err-desc" class="text-danger small mt-2 error-message" role="alert">⚠️ Digite sua descrição para continuar.</div>
+                        <small id="char-count" class="text-muted helper-text" style="display: block; margin-top: 8px;">0/1000 caracteres</small>
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-600" for="prior-novo">Prioridade *</label>
-                        <select id="prior-novo" aria-label="Prioridade do chamado" class="form-select rounded-4 border-0 bg-light" onchange="validarPrioridade()">
+                        <select id="prior-novo" aria-label="Prioridade do chamado" class="form-select rounded-4 border-0 bg-light">
                             <option value="">Selecione uma prioridade...</option>
                             <option value="Baixa">🟢 Baixa</option>
                             <option value="Media">🟡 Média</option>
                             <option value="Alta">🔴 Alta</option>
                             <option value="Critica">🔶 Crítica</option>
                         </select>
-                        <div id="err-prior" class="text-danger small mt-2" role="alert" style="display:none;">⚠️ Selecione uma prioridade para continuar.</div>
+                        <div id="err-prior" class="text-danger small mt-2 error-message" role="alert">⚠️ Selecione uma prioridade para continuar.</div>
                     </div>
-                    <div style="display: flex; gap: 12px; margin-top: 30px;">
-                        <button class="btn btn-light rounded-pill flex-grow-1" onclick="voltarStep(1)" aria-label="Voltar para seleção de categoria">Voltar</button>
-                        <button class="btn-if flex-grow-1" id="btn-proxima-2" onclick="if(this.dataset.disabled !== 'true') mostrarStep(3);" style="opacity: 0.5; cursor: not-allowed;" data-disabled="true">Revisar</button>
+                    <div class="stepper-panel">
+                        <button type="button" class="btn btn-light rounded-pill flex-grow-1" data-action="back-step-1" aria-label="Voltar para seleção de categoria">Voltar</button>
+                        <button type="button" class="btn-if flex-grow-1" id="btn-proxima-2" data-action="next-step-2" style="opacity: 0.5; cursor: not-allowed;" data-disabled="true">Revisar</button>
                     </div>
                 </div>
 
                 <div id="step-3" class="stepper-content" style="display: none;">
-                    <h4 style="color: var(--primary); margin-bottom: 25px; font-weight: 700;">Confirme os dados do seu chamado</h4>
-                    <div style="background: var(--primary-light); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
-                        <div style="margin-bottom: 15px;">
+                    <h4 class="stepper-heading">Confirme os dados do seu chamado</h4>
+                    <div class="review-panel">
+                        <div class="review-item">
                             <small class="text-muted">Categoria</small>
-                            <p style="margin: 4px 0 0 0; color: var(--primary); font-weight: 600;" id="review-categoria">-</p>
+                            <p class="review-label text-primary" id="review-categoria">-</p>
                         </div>
-                        <div style="margin-bottom: 15px;">
+                        <div class="review-item">
                             <small class="text-muted">Prioridade</small>
-                            <p style="margin: 4px 0 0 0; color: var(--primary); font-weight: 600;" id="review-prior">-</p>
+                            <p class="review-label text-primary" id="review-prior">-</p>
                         </div>
                         <div>
                             <small class="text-muted">Descrição</small>
-                            <p style="margin: 4px 0 0 0; color: var(--text); font-size: 0.95rem;" id="review-desc">-</p>
+                            <p class="review-label" style="color: var(--text); font-size: 0.95rem;" id="review-desc">-</p>
                         </div>
                     </div>
                     <div class="alert alert-info" role="status">ℹ️ Após enviar, você receberá um número de protocolo para acompanhar seu chamado.</div>
-                    <div style="display: flex; gap: 12px; margin-top: 30px;">
-                        <button class="btn btn-light rounded-pill flex-grow-1" onclick="voltarStep(2)" aria-label="Voltar para edição de detalhes">Voltar</button>
-                        <button class="btn-if flex-grow-1" onclick="enviarChamado()">✓ Abrir Ticket</button>
+                    <div class="stepper-panel">
+                        <button type="button" class="btn btn-light rounded-pill flex-grow-1" data-action="back-step-2" aria-label="Voltar para edição de detalhes">Voltar</button>
+                        <button type="button" class="btn-if flex-grow-1" data-action="submit-ticket">✓ Abrir Ticket</button>
                     </div>
                 </div>
             </div>
         </section>
 
         <section id="tela-detalhes" style="display:none;">
-            <div class="card-if mx-auto" style="max-width: 800px;">
+            <div class="card-if mx-auto details-shell">
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <div>
-                        <h3 style="color: var(--primary); margin: 0; font-weight: 700;" id="det-titulo">Compatibilidade do Navegador</h3>
+                        <h3 class="text-primary mb-0 fw-bold" id="det-titulo">Compatibilidade do Navegador</h3>
                         <p class="text-muted mb-0" id="det-protocolo">Protocolo: #00452</p>
                     </div>
-                    <button class="btn btn-sm btn-outline-secondary" onclick="navegar('dash')" aria-label="Voltar ao dashboard">Voltar</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-nav="dash" aria-label="Voltar ao dashboard">Voltar</button>
                 </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px;">
-                    <div style="background: var(--primary-light); padding: 15px; border-radius: 10px;">
+                <div class="details-grid">
+                    <div class="details-card">
                         <small class="text-muted">Status</small>
-                        <p style="margin: 4px 0 0 0; font-weight: 600;" id="det-status">Em Análise</p>
+                        <p class="review-label" id="det-status">Em Análise</p>
                     </div>
-                    <div style="background: var(--primary-light); padding: 15px; border-radius: 10px;">
+                    <div class="details-card">
                         <small class="text-muted">Prioridade</small>
-                        <p style="margin: 4px 0 0 0; font-weight: 600;" id="det-prior">Alta</p>
+                        <p class="review-label" id="det-prior">Alta</p>
                     </div>
-                    <div style="background: var(--primary-light); padding: 15px; border-radius: 10px;">
+                    <div class="details-card">
                         <small class="text-muted">Categoria</small>
-                        <p style="margin: 4px 0 0 0; font-weight: 600;" id="det-categoria">Hardware</p>
+                        <p class="review-label" id="det-categoria">Hardware</p>
                     </div>
-                    <div style="background: var(--primary-light); padding: 15px; border-radius: 10px;">
+                    <div class="details-card">
                         <small class="text-muted">Criado em</small>
-                        <p style="margin: 4px 0 0 0; font-weight: 600;" id="det-data">10/04/26</p>
+                        <p class="review-label" id="det-data">10/04/26</p>
                     </div>
                 </div>
-                <div style="background: #f5f5f5; padding: 20px; border-radius: 12px; margin-bottom: 25px;">
-                    <h6 style="font-weight: 700; margin-bottom: 12px;">Descrição Original</h6>
-                    <p id="det-desc" style="margin: 0; color: var(--text);">-</p>
+                <div class="description-card">
+                    <h6 class="fw-bold mb-3">Descrição Original</h6>
+                    <p id="det-desc" class="mb-0" style="color: var(--text);">-</p>
                 </div>
                 <div>
-                    <h6 style="font-weight: 700; margin-bottom: 15px;">Comentários e Atualizações</h6>
-                    <div id="comentarios-lista" style="background: var(--primary-light); padding: 15px; border-radius: 10px; margin-bottom: 15px; min-height: 100px;">
-                        <p class="text-muted" style="margin: 0;">Ainda não há comentários. O técnico responderá em breve.</p>
+                    <h6 class="fw-bold mb-3">Comentários e Atualizações</h6>
+                    <div id="comentarios-lista" class="comments-card">
+                        <p class="text-muted comment-empty">Ainda não há comentários. O técnico responderá em breve.</p>
                     </div>
-                    <div style="display: flex; gap: 10px;">
+                    <div class="comment-row">
                         <input type="text" id="novo-comentario" class="form-control rounded-pill border-0 bg-light" placeholder="Deixe uma mensagem ou question..." aria-label="Campo de novo comentário">
-                        <button class="btn-if" onclick="adicionarComentarioDetalhes()" aria-label="Enviar comentário">Enviar</button>
+                        <button type="button" class="btn-if" data-action="send-comment" aria-label="Enviar comentário">Enviar</button>
                     </div>
                 </div>
             </div>
@@ -236,7 +234,7 @@
                 <div class="success-check"></div>
                 <h4 class="fw-bold text-success">Chamado Finalizado</h4>
                 <p class="text-muted">Obrigado por usar o IF Ticket. Seu chamado foi encerrado com sucesso.</p>
-                <button class="btn-if mt-4" onclick="navegar('dash')">Voltar ao Dashboard</button>
+                <button type="button" class="btn-if mt-4" data-nav="dash">Voltar ao Dashboard</button>
             </div>
         </section>
 
@@ -244,7 +242,7 @@
             <div class="card-if mx-auto" style="max-width: 600px;">
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <h3 style="color: var(--primary); margin: 0;">👤 Meu Perfil</h3>
-                    <button class="btn btn-sm btn-outline-secondary" onclick="navegar('dash')">Voltar</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-nav="dash">Voltar</button>
                 </div>
                 <div style="text-align: center; margin-bottom: 30px;">
                     <div style="width: 120px; height: 120px; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 50px;">👤</div>
@@ -293,18 +291,18 @@
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h5 class="fw-bold text-primary">Chat #00452</h5>
                             <div class="d-flex gap-2">
-                                <button class="btn btn-sm btn-danger" onclick="finalizarChamado()">Encerrar Chamado</button>
-                                <button class="btn btn-sm btn-outline-secondary" onclick="navegar('dash')">Voltar</button>
+                                <button type="button" class="btn btn-sm btn-danger" data-action="finish-ticket">Encerrar Chamado</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary" data-nav="dash">Voltar</button>
                             </div>
                         </div>
                         <div class="chat-container" id="box-chat">
                             <div class="msg msg-tech">Carlos: Olá Marina! Já estou verificando a sua impressora.</div>
                         </div>
-                        <div class="d-flex mt-3 gap-2" style="align-items: center;">
+                        <div class="d-flex mt-3 gap-2 align-items-center">
                             <input type="text" id="chat-input" class="form-control rounded-pill border-0 bg-light" placeholder="Responder...">
-                            <button class="btn-anexo" style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--primary);" onclick="document.getElementById('attach-chat').click()" title="Anexar imagem">📎</button>
-                            <input type="file" id="attach-chat" accept="image/*" style="display: none;">
-                            <button class="btn-if" onclick="enviarMsg()">Enviar</button>
+                            <button type="button" class="attachment-button" data-action="attach-chat" title="Anexar imagem">📎</button>
+                            <input type="file" id="attach-chat" accept="image/*" class="hidden-input">
+                            <button type="button" class="btn-if" data-action="send-chat">Enviar</button>
                         </div>
                     </div>
                 </div>
@@ -325,7 +323,7 @@
         <section id="tela-aceitar" style="display:none;">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h1>Fila de Chamados Chegando</h1>
-                <button class="btn btn-sm btn-outline-secondary" onclick="navegar('dash')">Voltar</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-nav="dash">Voltar</button>
             </div>
             <div id="lista-chamados" class="row gap-3">
             </div>
@@ -334,24 +332,24 @@
             <div class="modal-content-custom">
                 <div class="modal-top">
                     <div class="modal-titulo">
-                        <span style="font-size: 24px; margin-right: 12px;">⚠️</span>
+                        <span class="modal-icon">⚠️</span>
                         <div>
-                            <h6 style="margin: 0 0 4px 0; color: var(--primary);">Recusar Chamado</h6>
-                            <small style="color: #999;">Qual é o motivo da recusa?</small>
+                            <h6 class="modal-title">Recusar Chamado</h6>
+                            <small class="modal-subtitle">Qual é o motivo da recusa?</small>
                         </div>
                     </div>
-                    <button onclick="fecharModal()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #999;">✕</button>
+                    <button type="button" class="modal-close" data-action="close-recusa">✕</button>
                 </div>
                 <div class="modal-alertas">
                     <p style="margin: 0; font-size: 0.9rem; color: #1565c0;"><strong>ℹ️ Aviso:</strong> O chamado será automaticamente redirecionado para outro técnico.</p>
                 </div>
                 <div class="modal-campo">
-                    <label style="display: block; margin-bottom: 10px; font-weight: 600; color: var(--text); font-size: 0.95rem;">Descreva o motivo:</label>
-                    <textarea id="motivo-recusa" placeholder="Ex: Fora da minha especialidade, Sistema caiu, Ocupado com chamado prioritário..." style="width: 100%; padding: 12px 14px; border: 2px solid #e0e0e0; border-radius: 10px; font-family: inherit; font-size: 0.9rem; resize: none; color: var(--text);" rows="4"></textarea>
+                    <label class="modal-label" for="motivo-recusa">Descreva o motivo:</label>
+                    <textarea id="motivo-recusa" class="modal-textarea" placeholder="Ex: Fora da minha especialidade, Sistema caiu, Ocupado com chamado prioritário..." rows="4"></textarea>
                 </div>
                 <div class="modal-botoes">
-                    <button onclick="fecharModal()" style="padding: 10px 24px; border: 1px solid #ddd; background: white; border-radius: 10px; cursor: pointer; font-weight: 600; color: var(--text); transition: 0.2s;">← Voltar</button>
-                    <button onclick="confirmarRecusa()" style="padding: 10px 28px; background: var(--danger); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; transition: 0.2s;">🚫 Recusar</button>
+                    <button type="button" data-action="close-recusa" style="padding: 10px 24px; border: 1px solid #ddd; background: white; border-radius: 10px; cursor: pointer; font-weight: 600; color: var(--text); transition: 0.2s;">← Voltar</button>
+                    <button type="button" data-action="confirm-recusa" style="padding: 10px 28px; background: var(--danger); color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; transition: 0.2s;">🚫 Recusar</button>
                 </div>
             </div>
         </div>
@@ -360,17 +358,17 @@
                 <div class="success-check"></div>
                 <h4 class="fw-bold text-success">Chamado Aceito!</h4>
                 <p class="text-muted" id="txt-chamado-aceito">Voce aceitou o atendimento do chamado.</p>
-                <button class="btn-if mt-4" onclick="navegar('aceitar')">Voltar a Fila</button>
+                <button type="button" class="btn-if mt-4" data-nav="aceitar">Voltar a Fila</button>
             </div>
         </div>
         <div id="modal-prioridade-tech" class="modal-overlay" style="display:none;">
             <div class="modal-content-custom" style="max-width: 520px;">
                 <div class="modal-top">
                     <div class="modal-titulo">
-                        <span style="font-size: 24px; margin-right: 12px;">📊</span>
+                        <span class="modal-icon">📊</span>
                         <div>
-                            <h6 style="margin: 0 0 4px 0; color: var(--primary);">Qual é a Prioridade?</h6>
-                            <small style="color: #999;">Defina baseado no problema descrito</small>
+                            <h6 class="modal-title">Qual é a Prioridade?</h6>
+                            <small class="modal-subtitle">Defina baseado no problema descrito</small>
                         </div>
                     </div>
                 </div>
@@ -378,420 +376,30 @@
                     <p style="margin: 0; font-size: 0.9rem; color: #1565c0;" id="txt-prioridade-info">Analise e defina a prioridade baseado na descrição do cliente.</p>
                 </div>
                 <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px;">
-                    <button class="btn btn-prioridade btn-prioridade-baixa" onclick="definirPrioridade('Baixa')">🟢 Baixa - Problema menor, sem urgência</button>
-                    <button class="btn btn-prioridade btn-prioridade-media" onclick="definirPrioridade('Media')">🟡 Média - Problema moderado</button>
-                    <button class="btn btn-prioridade btn-prioridade-alta" onclick="definirPrioridade('Alta')">🔴 Alta - Problema sério, afeta operação</button>
-                    <button class="btn btn-prioridade btn-prioridade-critica" onclick="definirPrioridade('Critica')">🔶 Crítica - Parada total, urgentíssimo</button>
+                    <button type="button" class="btn btn-prioridade btn-prioridade-baixa" data-action="set-priority" data-priority="Baixa">🟢 Baixa - Problema menor, sem urgência</button>
+                    <button type="button" class="btn btn-prioridade btn-prioridade-media" data-action="set-priority" data-priority="Media">🟡 Média - Problema moderado</button>
+                    <button type="button" class="btn btn-prioridade btn-prioridade-alta" data-action="set-priority" data-priority="Alta">🔴 Alta - Problema sério, afeta operação</button>
+                    <button type="button" class="btn btn-prioridade btn-prioridade-critica" data-action="set-priority" data-priority="Critica">🔶 Crítica - Parada total, urgentíssimo</button>
                 </div>
             </div>
         </div>
     </div>
     </div>
-    <div id="tela-entrada" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); display: none; align-items: center; justify-content: center; z-index: 2000;">
-        <div class="card-if mx-auto" style="max-width: 500px; text-align: center;">
+    <div id="tela-entrada" class="floating-shell">
+        <div class="card-if mx-auto floating-card">
             <div class="pulse-loader"></div>
             <h4 class="fw-bold">Autenticando...</h4>
             <p class="text-muted">Validando suas credenciais.</p>
         </div>
     </div>
-    <div id="tela-saida" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); display: none; align-items: center; justify-content: center; z-index: 2000;">
-        <div class="card-if mx-auto" style="max-width: 500px; text-align: center;">
+    <div id="tela-saida" class="floating-shell">
+        <div class="card-if mx-auto floating-card">
             <div class="success-check"></div>
             <h4 class="fw-bold text-success">Logout Realizado</h4>
             <p class="text-muted">Até logo!</p>
         </div>
     </div>
 
-    <script>
-         
-        new Chart(document.getElementById('graficoTickets'), {
-            type: 'line',
-            data: {
-                labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'],
-                datasets: [{ data: [5, 12, 8, 15, 20], borderColor: '#8e7dbe', backgroundColor: 'rgba(142, 125, 190, 0.1)', fill: true, tension: 0.4 }]
-            },
-            options: { plugins: { legend: { display: false } }, scales: { y: { display: false } } }
-        });
-
-        function fazerLogin() {
-            const email = document.getElementById('login-email').value;
-            const senha = document.getElementById('login-senha').value;
-            
-            if(!email || !senha) {
-                document.getElementById('err-login').style.display = 'block';
-                return;
-            }
-            
-            // Simulação de login
-            if(email === 'email@demo.com' && senha === '123456') {
-                document.getElementById('err-login').style.display = 'none';
-                document.getElementById('tela-login').style.display = 'none';
-                const telaEntrada = document.getElementById('tela-entrada');
-                telaEntrada.style.display = 'flex';
-                
-                setTimeout(() => {
-                    telaEntrada.style.display = 'none';
-                    document.getElementById('container-principal').style.display = 'block';
-                    
-                    // Extrair nome do email e armazenar
-                    const nome = email.split('@')[0].split('.').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
-                    usuarioNome = nome;
-                    usuarioEmail = email;
-                    
-                    navegar('dash');
-                }, 2000);
-            } else {
-                document.getElementById('err-login').style.display = 'block';
-            }
-        }
-
-        function fazerLogout() {
-            const telaSaida = document.getElementById('tela-saida');
-            telaSaida.style.display = 'flex';
-            setTimeout(() => {
-                telaSaida.style.display = 'none';
-                document.getElementById('container-principal').style.display = 'none';
-                document.getElementById('tela-login').style.display = 'flex';
-                document.getElementById('login-email').value = '';
-                document.getElementById('login-senha').value = '';
-                document.getElementById('err-login').style.display = 'none';
-            }, 2000);
-        }
-
-        let usuarioEmail = 'email@demo.com';
-        let usuarioNome = 'Usuário Demo';
-        
-        function navegar(pagina) {
-            const sections = document.querySelectorAll('#container-principal section');
-            sections.forEach(s => s.style.display = 'none');
-            const navLinks = document.querySelectorAll('.nav-link');
-            navLinks.forEach(l => l.classList.remove('active'));
-            const telaSelecionada = document.getElementById('tela-' + pagina);
-            if(telaSelecionada) telaSelecionada.style.display = 'block';
-            
-            // Carregar dados do perfil se for a página de perfil
-            if(pagina === 'perfil') {
-                document.getElementById('perfil-nome').textContent = usuarioNome;
-                document.getElementById('perfil-email').textContent = usuarioEmail;
-            }
-            
-            const navLink = document.getElementById('l-' + pagina);
-            if(navLink && pagina !== 'chat' && pagina !== 'espera' && pagina !== 'perfil' && pagina !== 'detalhes') navLink.classList.add('active');
-        }
-
-        // Filtro de Status e Prioridade
-        function filtrarTabela() {
-            const statusSelect = document.querySelectorAll('.form-select')[0];
-            const prioridadeSelect = document.querySelectorAll('.form-select')[1];
-            const statusFiltro = statusSelect.value;
-            const prioridadeFiltro = prioridadeSelect.value;
-            
-            document.querySelectorAll('#corpo-tabela tr').forEach(tr => {
-                const status = tr.dataset.status;
-                const prioridade = tr.dataset.prioridade;
-                const exibirStatus = statusFiltro === 'todos' || status === statusFiltro;
-                const exibirPrioridade = prioridadeFiltro === 'todos' || prioridade === prioridadeFiltro;
-                tr.style.display = (exibirStatus && exibirPrioridade) ? '' : 'none';
-            });
-        }
-
-        // Fluxo de Diálogo e Feedback [cite: 97, 159]
-        function enviarChamado() {
-            const desc = document.getElementById('desc-novo').value;
-            const prior = document.getElementById('prior-novo').value;
-            
-            if(!desc) {
-                document.getElementById('err-desc').style.display = 'block';
-                document.getElementById('err-prior').style.display = 'none';
-                return;
-            }
-            if(!prior) {
-                document.getElementById('err-prior').style.display = 'block';
-                document.getElementById('err-desc').style.display = 'none';
-                return;
-            }
-            
-            document.getElementById('err-desc').style.display = 'none';
-            document.getElementById('err-prior').style.display = 'none';
-            
-            navegar('espera');
-            setTimeout(() => {
-                navegar('chat');
-                document.getElementById('box-chat').innerHTML += `<div class="msg msg-user">Marina: ${desc}</div>`;
-            }, 2000);
-        }
-
-        function enviarMsg() {
-            const inp = document.getElementById('chat-input');
-            if(inp.value) {
-                const box = document.getElementById('box-chat');
-                box.innerHTML += `<div class="msg msg-user">Marina: ${inp.value}</div>`;
-                inp.value = "";
-                box.scrollTop = box.scrollHeight;
-            }
-        }
-
-        function finalizarChamado() {
-            navegar('finalizado');
-            setTimeout(() => {
-                navegar('dash');
-            }, 3000);
-        }
-
-        // Dados simulados de chamados chegando
-        const chamadosChegando = [
-            { id: '#00461', cliente: 'Ana Silva', assunto: 'Scanner nao reconhece documentos', prioridade: 'Alta', depart: 'Administracao' },
-            { id: '#00462', cliente: 'Joao Martins', assunto: 'Servidor caiu - Backup urgente', prioridade: 'Critica', depart: 'TI' },
-            { id: '#00463', cliente: 'Maria Oliveira', assunto: 'Impressora com papel preso', prioridade: 'Media', depart: 'Vendas' },
-            { id: '#00464', cliente: 'Pedro Costa', assunto: 'E-mail nao sincroniza', prioridade: 'Media', depart: 'Financeiro' },
-            { id: '#00465', cliente: 'Lucas Alves', assunto: 'Wi-Fi instavel na sala 305', prioridade: 'Baixa', depart: 'Recursos Humanos' }
-        ];
-
-        let chamadoEmRecusa = null;
-
-        function carregarChamados() {
-            const lista = document.getElementById('lista-chamados');
-            lista.innerHTML = '';
-            chamadosChegando.forEach((chamado, index) => {
-                const prioridadeClass = chamado.prioridade === 'Critica' ? 'danger' : 
-                                       chamado.prioridade === 'Alta' ? 'warning' : 'secondary';
-                const card = document.createElement('div');
-                card.className = 'col-md-6 col-lg-4';
-                card.innerHTML = `
-                    <div class="card-chamado">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <h6 class="fw-bold text-primary">${chamado.id}</h6>
-                            <span class="badge bg-${prioridadeClass}">${chamado.prioridade}</span>
-                        </div>
-                        <p class="chamado-assunto">${chamado.assunto}</p>
-                        <small class="text-muted">👤 ${chamado.cliente}</small><br>
-                        <small class="text-muted">🏢 ${chamado.depart}</small>
-                        <div class="d-flex gap-2 mt-3">
-                            <button class="btn btn-sm btn-success rounded-pill flex-grow-1" onclick="aceitarChamado('${chamado.id}', ${index})">✓ Aceitar</button>
-                            <button class="btn btn-sm btn-outline-danger rounded-pill flex-grow-1" onclick="abrirModalRecusa('${chamado.id}', ${index})">✕ Recusar</button>
-                        </div>
-                    </div>
-                `;
-                lista.appendChild(card);
-            });
-        }
-
-        function abrirModalRecusa(idChamado, index) {
-            chamadoEmRecusa = { id: idChamado, index: index };
-            document.getElementById('motivo-recusa').value = '';
-            document.getElementById('modal-recusa').style.display = 'flex';
-        }
-
-        function fecharModal() {
-            document.getElementById('modal-recusa').style.display = 'none';
-            chamadoEmRecusa = null;
-        }
-
-        function confirmarRecusa() {
-            const motivo = document.getElementById('motivo-recusa').value.trim();
-            if(!motivo) {
-                alert('Por favor, descreva o motivo da recusa.');
-                return;
-            }
-            console.log(`Chamado ${chamadoEmRecusa.id} recusado. Motivo: ${motivo}`);
-            chamadosChegando.splice(chamadoEmRecusa.index, 1);
-            fecharModal();
-            carregarChamados();
-        }
-
-        let chamadoAtualIndex = null;
-
-        function aceitarChamado(idChamado, index) {
-            const chamado = chamadosChegando[index];
-            document.getElementById('txt-prioridade-info').textContent = `Você aceitou o chamado de ${chamado.cliente}. Defina a prioridade baseado no problema descrito.`;
-            chamadoAtualIndex = index;
-            document.getElementById('modal-prioridade-tech').style.display = 'flex';
-        }
-
-        function definirPrioridade(prioridade) {
-            const chamado = chamadosChegando[chamadoAtualIndex];
-            document.getElementById('modal-prioridade-tech').style.display = 'none';
-            document.getElementById('txt-chamado-aceito').textContent = `✓ Você aceitou o atendimento de ${chamado.cliente} com prioridade ${prioridade}.`;
-            navegar('feedback-aceito');
-            chamadosChegando.splice(chamadoAtualIndex, 1);
-            setTimeout(() => {
-                navegar('dash');
-            }, 2500);
-        }
-
-        const navAnterior = navegar;
-        navegar = function(pagina) {
-            navAnterior(pagina);
-            if(pagina === 'aceitar') carregarChamados();
-            if(pagina === 'novo') resetarStepper();
-            if(pagina !== 'chat' && pagina !== 'espera' && pagina !== 'finalizado' && pagina !== 'feedback-aceito' && pagina !== 'detalhes') {
-                document.getElementById('l-' + pagina).classList.add('active');
-            }
-        }
-
-        let stepperState = {
-            categoria: null,
-            desc: null,
-            prior: null
-        };
-
-        const mapaCategorias = {
-            'hardware': '🖥️ Hardware',
-            'software': '💾 Software',
-            'conexao': '🌐 Conexão/Internet',
-            'acesso': '🔐 Acesso/Permissões'
-        };
-
-        function resetarStepper() {
-            stepperState = { categoria: null, desc: null, prior: null };
-            mostrarStep(1);
-            document.getElementById('desc-novo').value = '';
-            document.getElementById('prior-novo').value = '';
-            document.getElementById('err-desc').style.display = 'none';
-            document.getElementById('err-prior').style.display = 'none';
-            document.getElementById('char-count').textContent = '0/1000 caracteres';
-            document.getElementById('btn-proxima-1').style.opacity = '0.5';
-            document.getElementById('btn-proxima-1').style.cursor = 'not-allowed';
-            document.getElementById('btn-proxima-1').dataset.disabled = 'true';
-            document.getElementById('btn-proxima-2').style.opacity = '0.5';
-            document.getElementById('btn-proxima-2').style.cursor = 'not-allowed';
-            document.getElementById('btn-proxima-2').dataset.disabled = 'true';
-            document.querySelectorAll('.stepper-option').forEach(btn => btn.classList.remove('selected'));
-        }
-
-        function selecionarCategoria(cat) {
-            stepperState.categoria = cat;
-            document.querySelectorAll('.stepper-option').forEach(btn => btn.classList.remove('selected'));
-            event.target.closest('.stepper-option').classList.add('selected');
-            document.getElementById('btn-proxima-1').style.opacity = '1';
-            document.getElementById('btn-proxima-1').style.cursor = 'pointer';
-            document.getElementById('btn-proxima-1').dataset.disabled = 'false';
-        }
-
-        function validarDescricao() {
-            const desc = document.getElementById('desc-novo').value.trim();
-            if(!desc) {
-                document.getElementById('err-desc').style.display = 'block';
-                document.getElementById('btn-proxima-2').style.opacity = '0.5';
-                document.getElementById('btn-proxima-2').dataset.disabled = 'true';
-                return false;
-            } else {
-                document.getElementById('err-desc').style.display = 'none';
-                stepperState.desc = desc;
-                if(document.getElementById('prior-novo').value) {
-                    document.getElementById('btn-proxima-2').style.opacity = '1';
-                    document.getElementById('btn-proxima-2').dataset.disabled = 'false';
-                }
-                return true;
-            }
-        }
-
-        function atualizarContagem() {
-            const desc = document.getElementById('desc-novo').value;
-            document.getElementById('char-count').textContent = desc.length + '/1000 caracteres';
-            if(desc) {
-                validarDescricao();
-            }
-        }
-
-        function validarPrioridade() {
-            const prior = document.getElementById('prior-novo').value;
-            if(prior) {
-                document.getElementById('err-prior').style.display = 'none';
-                stepperState.prior = prior;
-                if(document.getElementById('desc-novo').value.trim()) {
-                    document.getElementById('btn-proxima-2').style.opacity = '1';
-                    document.getElementById('btn-proxima-2').dataset.disabled = 'false';
-                }
-            } else {
-                document.getElementById('btn-proxima-2').style.opacity = '0.5';
-                document.getElementById('btn-proxima-2').dataset.disabled = 'true';
-            }
-        }
-
-        function mostrarStep(num) {
-            document.getElementById('step-1').style.display = 'none';
-            document.getElementById('step-2').style.display = 'none';
-            document.getElementById('step-3').style.display = 'none';
-
-            document.getElementById('step-' + num).style.display = 'block';
-
-            ['step-1-indicator', 'step-2-indicator', 'step-3-indicator'].forEach(el => document.getElementById(el).classList.remove('active'));
-            ['line-1', 'line-2'].forEach(el => document.getElementById(el).classList.remove('active'));
-
-            for(let i = 1; i < num; i++) {
-                document.getElementById('step-' + i + '-indicator').classList.add('active');
-                if(i > 1) document.getElementById('line-' + (i-1)).classList.add('active');
-            }
-            if(num > 1) document.getElementById('line-' + (num-1)).classList.add('active');
-
-            if(num === 3) {
-                document.getElementById('review-categoria').textContent = mapaCategorias[stepperState.categoria];
-                document.getElementById('review-prior').textContent = stepperState.prior;
-                document.getElementById('review-desc').textContent = stepperState.desc;
-            }
-        }
-
-        function voltarStep(num) {
-            mostrarStep(num);
-            if(num === 1) {
-                stepperState.categoria = null;
-                document.querySelectorAll('.stepper-option').forEach(btn => btn.classList.remove('selected'));
-            } else if(num === 2) {
-                stepperState.desc = null;
-                stepperState.prior = null;
-                document.getElementById('desc-novo').value = '';
-                document.getElementById('prior-novo').value = '';
-            }
-        }
-
-        function enviarChamado() {
-            if(!stepperState.categoria || !stepperState.desc || !stepperState.prior) {
-                alert('Preencha todos os campos!');
-                return;
-            }
-
-            const protocolo = '#00' + (Math.floor(Math.random() * 9000) + 1000);
-            
-            resetarStepper();
-            navegar('espera');
-            setTimeout(() => {
-                navegar('chat');
-                document.getElementById('box-chat').innerHTML = `<div class="msg msg-tech">Sistema: Seu chamado ${protocolo} foi criado!</div>`;
-                document.getElementById('box-chat').innerHTML += `<div class="msg msg-user">Marina: ${stepperState.desc}</div>`;
-            }, 2000);
-        }
-
-        function adicionarComentarioDetalhes() {
-            const input = document.getElementById('novo-comentario');
-            const comentario = input.value.trim();
-            if(!comentario) return;
-
-            const lista = document.getElementById('comentarios-lista');
-            if(lista.innerHTML.includes('Ainda não há comentários')) {
-                lista.innerHTML = '';
-            }
-
-            const div = document.createElement('div');
-            div.style.marginBottom = '12px';
-            div.style.padding = '12px';
-            div.style.background = 'white';
-            div.style.borderRadius = '8px';
-            div.innerHTML = `<strong>Você:</strong> ${comentario} <br><small style="color: #999; font-size: 0.75rem;">Agora</small>`;
-            lista.appendChild(div);
-            input.value = '';
-        }
-
-        function carregarDetalhes(protocolo, titulo, prioridade, status, categoria) {
-            document.getElementById('det-titulo').textContent = titulo;
-            document.getElementById('det-protocolo').textContent = 'Protocolo: ' + protocolo;
-            document.getElementById('det-prior').textContent = prioridade;
-            document.getElementById('det-status').textContent = status;
-            document.getElementById('det-categoria').textContent = categoria;
-            document.getElementById('det-data').textContent = '10/04/26';
-            document.getElementById('det-desc').textContent = 'Descrição do chamado: O usuário relata que o sistema não está funcionando corretamente e precisa de suporte técnico urgente.';
-            navegar('detalhes');
-        }
-    </script>
+    <script src="app.js"></script>
 </body>
 </html>

@@ -178,10 +178,6 @@ body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var
 }
 .form-label.fw-600 { font-weight: 600; color: var(--text); margin-bottom: 8px; }
 
-#tela-entrada, #tela-saida {
-    /* Estilos inline no HTML */
-}
-
 .stepper-header {
     display: flex; align-items: center; gap: 15px; margin-bottom: 30px; position: relative;
 }
@@ -241,4 +237,263 @@ body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var
 
 .skeleton-title {
     height: 24px; border-radius: 6px; margin-bottom: 15px; width: 60%;
+}
+
+.auth-shell {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+}
+
+.auth-card {
+    max-width: 550px;
+    padding: 50px 70px;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.auth-title {
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-size: 2.5rem;
+}
+
+.auth-subtitle {
+    font-size: 1.1rem;
+}
+
+.form-label-lg {
+    font-size: 1rem;
+}
+
+.form-input-lg {
+    padding: 14px 18px;
+    font-size: 1rem;
+}
+
+.helper-text {
+    font-size: 0.95rem;
+}
+
+.principal-shell {
+    display: none;
+}
+
+.sidebar-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding-bottom: 40px;
+}
+
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-link {
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    padding: 12px;
+    border-radius: 12px;
+    transition: 0.3s;
+    display: block;
+    text-decoration: none;
+    background: transparent;
+    border: 0;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+}
+
+.sidebar-link.active {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.filters-row {
+    width: 500px;
+}
+
+.stepper-shell {
+    max-width: 700px;
+}
+
+.stepper-heading {
+    color: var(--primary);
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.stepper-panel {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.stepper-field-wrap {
+    position: relative;
+}
+
+.attachment-button {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--primary);
+}
+
+.hidden-input {
+    display: none;
+}
+
+.error-message {
+    display: none;
+}
+
+.review-panel {
+    background: var(--primary-light);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.review-item {
+    margin-bottom: 15px;
+}
+
+.review-label {
+    margin: 4px 0 0 0;
+    font-weight: 600;
+}
+
+.details-shell {
+    max-width: 800px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.details-card {
+    background: var(--primary-light);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.description-card {
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.comments-card {
+    background: var(--primary-light);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    min-height: 100px;
+}
+
+.comment-empty {
+    margin: 0;
+}
+
+.comment-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.comment-card {
+    margin-bottom: 12px;
+    padding: 12px;
+    background: white;
+    border-radius: 8px;
+}
+
+.modal-icon {
+    font-size: 24px;
+    margin-right: 12px;
+}
+
+.modal-title {
+    margin: 0 0 4px 0;
+    color: var(--primary);
+}
+
+.modal-subtitle {
+    color: #999;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #999;
+}
+
+.modal-label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.modal-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: none;
+    color: var(--text);
+}
+
+.floating-shell {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.floating-card {
+    max-width: 500px;
+    text-align: center;
+}
+
+.nav-button:focus,
+.sidebar-link:focus,
+.attachment-button:focus,
+.modal-close:focus {
+    outline: 2px solid rgba(255, 255, 255, 0.75);
+    outline-offset: 2px;
 }
