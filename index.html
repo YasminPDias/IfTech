@@ -15,6 +15,8 @@
                 <h1 class="auth-title">IF Ticket</h1>
                 <p class="text-muted auth-subtitle">Sistema de Suporte Integrado</p>
             </div>
+            
+            <!-- Formulário de Login -->
             <form id="form-login" novalidate>
                 <div class="mb-4">
                     <label class="form-label fw-600 form-label-lg" for="login-email">Email *</label>
@@ -25,8 +27,43 @@
                     <input type="password" id="login-senha" class="form-control rounded-3 border-0 bg-light form-input-lg" placeholder="Digite sua senha">
                 </div>
                 <div id="err-login" class="text-danger small mb-4 error-message">⚠️ Email ou senha incorretos.</div>
-                <button type="submit" class="btn-if w-100 py-3 rounded-3 fw-600" style="font-size: 1.1rem;">Entrar</button>
-                <small class="text-muted d-block text-center mt-4 helper-text">Demo: use email@demo.com / 123456</small>
+                <button type="submit" id="btn-login-submit" class="btn-if w-100 py-3 rounded-3 fw-600" style="font-size: 1.1rem;">Entrar</button>
+                <div class="text-center mt-4">
+                    <button type="button" class="btn btn-link text-decoration-none text-primary fw-600" id="btn-link-ir-registro" style="font-size: 0.95rem;">Ainda não tem conta? Cadastre-se</button>
+                </div>
+                <small class="text-muted d-block text-center mt-3 helper-text">Demo: use email@demo.com / 123456</small>
+            </form>
+
+            <!-- Formulário de Registro -->
+            <form id="form-register" novalidate style="display: none;">
+                <div class="mb-3">
+                    <label class="form-label fw-600 form-label-lg" for="reg-nome">Nome Completo *</label>
+                    <input type="text" id="reg-nome" class="form-control rounded-3 border-0 bg-light form-input-lg" placeholder="Seu nome completo">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-600 form-label-lg" for="reg-email">Email *</label>
+                    <input type="email" id="reg-email" class="form-control rounded-3 border-0 bg-light form-input-lg" placeholder="seu.email@iftech.com">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-600 form-label-lg" for="reg-cargo">Cargo / Função *</label>
+                    <select id="reg-cargo" class="form-select rounded-3 border-0 bg-light form-input-lg" style="height: 52px;">
+                        <option value="Cliente">Cliente (Abre chamados)</option>
+                        <option value="Técnico">Técnico (Atende chamados)</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-600 form-label-lg" for="reg-senha">Senha *</label>
+                    <input type="password" id="reg-senha" class="form-control rounded-3 border-0 bg-light form-input-lg" placeholder="Mínimo 6 caracteres">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-600 form-label-lg" for="reg-conf-senha">Confirmar Senha *</label>
+                    <input type="password" id="reg-conf-senha" class="form-control rounded-3 border-0 bg-light form-input-lg" placeholder="Confirme sua senha">
+                </div>
+                <div id="err-register" class="text-danger small mb-4 error-message">⚠️ Por favor, verifique os campos.</div>
+                <button type="submit" id="btn-register-submit" class="btn-if w-100 py-3 rounded-3 fw-600" style="font-size: 1.1rem;">Cadastrar</button>
+                <div class="text-center mt-4">
+                    <button type="button" class="btn btn-link text-decoration-none text-primary fw-600" id="btn-link-ir-login" style="font-size: 0.95rem;">Já possui uma conta? Entrar</button>
+                </div>
             </form>
         </div>
     </div>
@@ -399,6 +436,37 @@
             <p class="text-muted">Até logo!</p>
         </div>
     </div>
+
+    <!-- Painel de Acessibilidade Flutuante -->
+    <div id="widget-acessibilidade" class="accessibility-panel">
+        <button type="button" class="btn-accessibility-toggle" id="btn-acessibilidade-toggle" aria-expanded="false" aria-label="Abrir Menu de Acessibilidade" aria-controls="acessibilidade-menu">
+            ♿
+        </button>
+        <div class="accessibility-menu shadow" id="acessibilidade-menu" style="display: none;">
+            <h6 class="fw-bold mb-3 d-flex align-items-center gap-2">
+                <span>♿ Acessibilidade</span>
+            </h6>
+            <button type="button" class="btn-acc-action w-100 mb-2" id="btn-alto-contraste" aria-label="Alternar modo de alto contraste">
+                🌓 Alto Contraste
+            </button>
+            <div class="d-flex justify-content-between gap-1 mb-2">
+                <button type="button" class="btn-acc-action flex-grow-1" id="btn-fonte-diminuir" title="Diminuir tamanho da fonte" aria-label="Diminuir tamanho da fonte">A-</button>
+                <button type="button" class="btn-acc-action flex-grow-1" id="btn-fonte-normal" title="Restaurar tamanho da fonte" aria-label="Tamanho de fonte padrão">A</button>
+                <button type="button" class="btn-acc-action flex-grow-1" id="btn-fonte-aumentar" title="Aumentar tamanho da fonte" aria-label="Aumentar tamanho da fonte">A+</button>
+            </div>
+            <hr class="my-2" style="border-color: rgba(0,0,0,0.1);">
+            <small class="text-muted d-block text-start mb-1 fw-bold">Atalhos do Sistema:</small>
+            <ul class="list-unstyled text-start small mb-0 font-monospace">
+                <li><kbd>Alt + 1</kbd> Dashboard</li>
+                <li><kbd>Alt + 2</kbd> Fila de Atendimento</li>
+                <li><kbd>Alt + 3</kbd> Criar Ticket</li>
+                <li><kbd>Alt + C</kbd> Alto Contraste</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Contêiner de Notificações Toast -->
+    <div id="toast-container" class="toast-container-custom" aria-live="polite" aria-atomic="true"></div>
 
     <script src="app.js"></script>
 </body>

@@ -1,13 +1,19 @@
 :root {
-    --primary: #8e7dbe;    /* Lavanda */
-    --primary-light: #f4e8f3;
-    --accent: #d881b2;     /* Rosa Seco */
-    --bg: #faf9fc;
+    --primary: #7052ff;    /* Roxo Vibrante Moderno */
+    --primary-light: #f4f1ff;
+    --primary-dark: #583cd6;
+    --accent: #ec629e;     /* Rosa Choque Elegante */
+    --accent-light: #fff0f6;
+    --bg: #f9fafc;
     --white: #ffffff;
-    --text: #454545;
-    --danger: #e57373;
-    --success: #81c784;
-    --warning: #ffd54f;
+    --text: #2d3748;
+    --text-muted: #718096;
+    --danger: #ff6b6b;
+    --success: #4cd137;
+    --warning: #fbc531;
+    --border-radius: 16px;
+    --shadow: 0 8px 30px rgba(112, 82, 255, 0.06);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.08);
 }
 
 body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; overflow-x: hidden; }
@@ -248,7 +254,7 @@ body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var
 }
 
 .auth-card {
-    max-width: 550px;
+    max-width: 650px;
     padding: 50px 70px;
 }
 
@@ -493,7 +499,461 @@ body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var
 .nav-button:focus,
 .sidebar-link:focus,
 .attachment-button:focus,
-.modal-close:focus {
-    outline: 2px solid rgba(255, 255, 255, 0.75);
-    outline-offset: 2px;
+.modal-close:focus,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--primary) !important;
+    outline-offset: 3px !important;
+}
+
+/* Glassmorphism & Premium UI updates */
+.card-if {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px rgba(112, 82, 255, 0.05);
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.auth-shell {
+    background: linear-gradient(135deg, #7052ff 0%, #ec629e 100%);
+}
+
+.floating-shell {
+    background: linear-gradient(135deg, #7052ff 0%, #ec629e 100%);
+    backdrop-filter: blur(8px);
+}
+
+/* Notificações Toast */
+.toast-container-custom {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+    max-width: 380px;
+    width: 100%;
+}
+
+.toast-custom {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    pointer-events: auto;
+    animation: toastSlideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    border-left: 6px solid var(--primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.toast-custom.toast-closing {
+    animation: toastFadeOut 0.3s forwards;
+}
+
+.toast-custom.toast-success { border-left-color: var(--success); }
+.toast-custom.toast-danger { border-left-color: var(--danger); }
+.toast-custom.toast-warning { border-left-color: var(--warning); }
+.toast-custom.toast-info { border-left-color: var(--primary); }
+
+.toast-message {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    flex-grow: 1;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0 4px;
+    transition: color 0.2s;
+}
+.toast-close:hover {
+    color: var(--text);
+}
+
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: rgba(0, 0, 0, 0.1);
+    width: 100%;
+    transform-origin: left;
+    animation: toastProgress linear forwards;
+}
+
+@keyframes toastSlideIn {
+    from { transform: translateY(50px) scale(0.9); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes toastFadeOut {
+    to { transform: translateY(-20px); opacity: 0; }
+}
+
+@keyframes toastProgress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+/* Painel de Acessibilidade Flutuante */
+.accessibility-panel {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 10000;
+}
+
+.btn-accessibility-toggle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(112, 82, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.btn-accessibility-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 24px rgba(112, 82, 255, 0.4);
+}
+
+.accessibility-menu {
+    position: absolute;
+    bottom: 66px;
+    left: 0;
+    width: 250px;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.btn-acc-action {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid transparent;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.btn-acc-action:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Tamanhos de Fonte (Acessibilidade) */
+html.font-large {
+    font-size: 115% !important;
+}
+html.font-xl {
+    font-size: 130% !important;
+}
+
+/* Alto Contraste */
+body.high-contrast {
+    --primary: #ffff00 !important;
+    --primary-light: #1c1c1c !important;
+    --primary-dark: #ffffff !important;
+    --accent: #00ffff !important;
+    --accent-light: #2c2c2c !important;
+    --bg: #000000 !important;
+    --white: #000000 !important;
+    --text: #ffffff !important;
+    --text-muted: #e0e0e0 !important;
+    --danger: #ff0000 !important;
+    --success: #00ff00 !important;
+    --warning: #ffff00 !important;
+    color: #ffffff !important;
+    background-color: #000000 !important;
+}
+
+body.high-contrast * {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+}
+
+body.high-contrast input,
+body.high-contrast select,
+body.high-contrast textarea,
+body.high-contrast button,
+body.high-contrast .card-if,
+body.high-contrast .sidebar,
+body.high-contrast .modal-content-custom {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+}
+
+body.high-contrast button:hover,
+body.high-contrast button:focus {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+}
+
+body.high-contrast .active,
+body.high-contrast .sidebar-link.active {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+    font-weight: bold !important;
+}
+
+/* Skeletons e Loading States */
+.skeleton-row {
+    animation: skeleton-pulse 1.5s infinite;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e2e8f0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    height: 48px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+/* Botão Loading */
+.btn-loading {
+    position: relative;
+    color: transparent !important;
+    pointer-events: none;
+}
+.btn-loading::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-top: -10px;
+    margin-left: -10px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.8s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* RESPONSIVIDADE PARA CELULARES */
+@media (max-width: 768px) {
+    /* Ajustes da Tela de Login e Registro */
+    .auth-card {
+        padding: 30px 20px !important;
+        margin: 15px !important;
+        width: 100% !important;
+        max-width: 90% !important;
+        border-radius: 20px !important;
+    }
+    
+    .auth-title {
+        font-size: 2.1rem !important;
+        margin-bottom: 8px !important;
+    }
+    
+    .auth-header {
+        margin-bottom: 25px !important;
+    }
+
+    /* Adaptação da Sidebar para Top Bar */
+    .sidebar {
+        width: 100% !important;
+        height: auto !important;
+        position: relative !important;
+        padding: 20px 15px !important;
+        z-index: 99 !important;
+    }
+    
+    .sidebar h2 {
+        margin-bottom: 20px !important;
+        font-size: 1.4rem !important;
+    }
+    
+    .sidebar-shell {
+        height: auto !important;
+        padding-bottom: 0 !important;
+    }
+    
+    .sidebar-links {
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 6px !important;
+    }
+    
+    .sidebar-link {
+        width: auto !important;
+        padding: 8px 14px !important;
+        font-size: 0.85rem !important;
+        display: inline-block !important;
+    }
+    
+    .sidebar-footer {
+        margin-top: 15px !important;
+        padding-top: 15px !important;
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 10px !important;
+    }
+    
+    .sidebar-footer button {
+        margin-bottom: 0 !important;
+        font-size: 0.85rem !important;
+        padding: 8px 12px !important;
+    }
+    
+    /* Área Principal */
+    .main {
+        margin-left: 0 !important;
+        padding: 20px 12px !important;
+    }
+    
+    /* Dashboard e Tabelas */
+    .filters-row {
+        width: 100% !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+    
+    .card-if {
+        padding: 18px 14px !important;
+        margin-bottom: 15px !important;
+        border-radius: 16px !important;
+    }
+
+    /* Gráficos e Colunas */
+    .row > * {
+        padding-right: calc(var(--bs-gutter-x) * .5);
+        padding-left: calc(var(--bs-gutter-x) * .5);
+    }
+    
+    .row.mb-4 {
+        margin-bottom: 1rem !important;
+    }
+
+    .col-md-4 {
+        margin-top: 15px !important;
+    }
+    
+    /* Criar Chamado Stepper */
+    .stepper-header {
+        flex-direction: column !important;
+        gap: 8px !important;
+        align-items: center !important;
+    }
+    
+    .stepper-step {
+        width: 60px !important;
+        height: 60px !important;
+        font-size: 0.8rem !important;
+    }
+    
+    .stepper-line {
+        width: 3px !important;
+        height: 20px !important;
+        margin: 4px 0 !important;
+        flex: none !important;
+    }
+    
+    .stepper-options {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+    
+    .stepper-option {
+        padding: 14px !important;
+        font-size: 0.95rem !important;
+    }
+    
+    .stepper-panel {
+        flex-direction: column-reverse !important;
+        gap: 10px !important;
+    }
+    
+    /* Detalhes do Chamado */
+    .details-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+    
+    .details-shell .d-flex {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 15px !important;
+    }
+    
+    .details-shell .d-flex button {
+        align-self: flex-end !important;
+    }
+    
+    /* Chat layout */
+    #tela-chat .row {
+        flex-direction: column !important;
+    }
+    
+    #tela-chat .col-md-5 {
+        margin-top: 20px !important;
+    }
+    
+    /* Toasts e Painéis */
+    .toast-container-custom {
+        bottom: 12px !important;
+        right: 12px !important;
+        left: 12px !important;
+        max-width: calc(100% - 24px) !important;
+    }
+    
+    .accessibility-panel {
+        bottom: 16px !important;
+        left: 16px !important;
+    }
+
+    /* Modais */
+    .modal-content-custom {
+        width: 92% !important;
+        margin: 15px !important;
+    }
+    
+    .modal-botoes {
+        flex-direction: column-reverse !important;
+    }
+    
+    .modal-botoes button {
+        width: 100% !important;
+    }
 }
